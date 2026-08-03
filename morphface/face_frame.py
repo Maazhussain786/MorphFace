@@ -70,7 +70,7 @@ class FaceFrame:
     # -- construction ------------------------------------------------------
 
     @classmethod
-    def from_landmarks(cls, points: np.ndarray) -> "FaceFrame":
+    def from_landmarks(cls, points: np.ndarray) -> FaceFrame:
         """Derive the frame from a full (468, 2) landmark array."""
         a = points[EYE_CORNER_A].astype(np.float32)
         b = points[EYE_CORNER_B].astype(np.float32)

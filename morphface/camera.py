@@ -13,6 +13,7 @@ This module exists so that the rest of the program never touches
 
 from __future__ import annotations
 
+import contextlib
 import sys
 
 import cv2
@@ -34,7 +35,7 @@ class Camera:
 
     # -- lifecycle ---------------------------------------------------------
 
-    def open(self) -> "Camera":
+    def open(self) -> Camera:
         """Open the device and apply the requested capture format."""
         capture = cv2.VideoCapture(self._config.index, self._preferred_backend())
 
@@ -54,10 +55,8 @@ class Camera:
         # working through a backlog. Without it, interaction feels laggy under
         # load because you are reacting to frames that are several deep in a
         # queue. Not every backend honours it, hence the try/except.
-        try:
+        with contextlib.suppress(cv2.error):
             capture.set(cv2.CAP_PROP_BUFFERSIZE, 1)
-        except cv2.error:
-            pass
 
         self._apply_exposure(capture)
 
@@ -94,7 +93,7 @@ class Camera:
             self._capture.release()
             self._capture = None
 
-    def __enter__(self) -> "Camera":
+    def __enter__(self) -> Camera:
         return self.open()
 
     def __exit__(self, *_exc_info: object) -> None:

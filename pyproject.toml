@@ -49,5 +49,30 @@ morphface = "morphface.cli:main"
 [tool.setuptools.dynamic]
 version = { attr = "morphface.__version__" }
 
+[tool.ruff]
+# 100 rather than the usual 88, chosen to fit the code as already written: the
+# longest line in the project is 98 characters, and the comments carrying the
+# reasoning behind each tunable read better unwrapped than folded.
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "F",    # pyflakes -- unused names, undefined names
+    "W",    # pycodestyle warnings
+    "I",    # import sorting
+    "UP",   # pyupgrade -- syntax superseded by the target version
+    "B",    # bugbear -- likely bugs rather than style
+    "C4",   # comprehension rewrites
+    "SIM",  # simplifications
+]
+
+[tool.ruff.lint.per-file-ignores]
+# The test scripts insert the repository root on sys.path before importing
+# morphface, so that they run from a checkout with nothing installed. That
+# necessarily puts imports after a statement.
+"tests/*.py" = ["E402"]
+
 [tool.setuptools.packages.find]
 include = ["morphface*"]

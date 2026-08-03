@@ -259,7 +259,9 @@ def test_extreme_stretch_deforms_the_whole_corridor() -> None:
     ]
     check(
         "stretch: displacement increases from anchor toward the fingers",
-        all(a < b for a, b in zip(shifts, shifts[1:])),
+        # strict=False is the intent here: pairing a list with its own tail is
+        # meant to come up one short, which is what makes these consecutive pairs.
+        all(a < b for a, b in zip(shifts, shifts[1:], strict=False)),
         f"shifts along the corridor were {[round(s, 1) for s in shifts]}",
     )
 

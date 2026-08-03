@@ -63,7 +63,6 @@ from mediapipe.tasks.python import vision as mp_vision  # noqa: E402
 from .config import TrackerConfig  # noqa: E402
 from .model_store import FACE_LANDMARKER, ensure_model  # noqa: E402
 
-
 # ---------------------------------------------------------------------------
 # Landmark indices we care about
 # ---------------------------------------------------------------------------
@@ -156,7 +155,7 @@ class FaceTracker:
     def close(self) -> None:
         self._landmarker.close()
 
-    def __enter__(self) -> "FaceTracker":
+    def __enter__(self) -> FaceTracker:
         return self
 
     def __exit__(self, *_exc_info: object) -> None:

@@ -15,6 +15,32 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Separate from the test job on purpose: linting needs no system libraries and
+  # no dependencies, so it finishes in seconds and reports style problems without
+  # waiting on an OpenCV install.
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install ruff
+        run: pip install ruff
+
+      # Configuration, including the rule selection and the 100-column limit,
+      # lives in the [tool.ruff] section of pyproject.toml.
+      - name: Check lint rules
+        run: ruff check --output-format github .
+
+      - name: Check formatting is not wildly off
+        run: ruff format --diff .
+        continue-on-error: true
+
   test:
     name: Headless core checks
     runs-on: ubuntu-latest

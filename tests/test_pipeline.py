@@ -74,7 +74,7 @@ def main() -> int:
 
                 # Hand tracking runs every frame in hand mode -- this is the
                 # extra cost of gesture input, and it is worth seeing isolated.
-                hand_events = hand_pointer.poll(frame)
+                hand_pointer.poll(frame)
                 if hand_pointer.hand is not None:
                     frames_with_hand += 1
                 marks["hand"] = (marks["face"][1], t := time.perf_counter())
