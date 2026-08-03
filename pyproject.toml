@@ -39,9 +39,8 @@ dependencies = [
 dynamic = ["version"]
 
 [project.urls]
-Homepage = "https://github.com/Maazhussain786/Morphface"
-Documentation = "https://github.com/Maazhussain786/Morphface/tree/main/docs"
-Issues = "https://github.com/Maazhussain786/Morphface/issues"
+Homepage = "https://github.com/Maazhussain786/MorphFace"
+Issues = "https://github.com/Maazhussain786/MorphFace/issues"
 
 [project.scripts]
 morphface = "morphface.cli:main"

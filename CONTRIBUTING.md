@@ -1,9 +1,8 @@
 # Contributing
 
 The guiding rule for this project is that it should be **readable**. Every file
-has one job, every tunable number is documented where it is defined, and `docs/`
-explains the maths from first principles. A change that makes the code faster but
-harder to follow is usually the wrong trade here.
+has one job and every tunable number is documented where it is defined. A change
+that makes the code faster but harder to follow is usually the wrong trade here.
 
 ## Getting set up
 
@@ -77,5 +76,5 @@ bottom-up. `face_tracker.py` is the only file that imports mediapipe, and
   *why*, not just what.
 - If it affects the frame path, include the `test_pipeline.py` timing output
   before and after.
-- If it changes behaviour a user would notice, update the relevant file in
-  `docs/` in the same pull request.
+- If it changes behaviour a user would notice, update the README and the
+  relevant comments in `config.py` in the same pull request.

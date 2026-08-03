@@ -104,8 +104,6 @@ class TrackerConfig:
 
     0.0 = raw model output (responsive but visibly jittery)
     0.9 = very smooth but laggy, the mask 'swims' behind your face
-
-    See docs/03-mediapipe-face-mesh.md for the maths.
     """
 
 
@@ -166,8 +164,6 @@ class WarpConfig:
     p = 1  -> soft, wide, gooey
     p = 2  -> balanced (default)
     p = 4  -> tight, snappy, more of a localised spike
-
-    See docs/04-warping-math.md.
     """
 
     inverse_iterations: int = 20
@@ -367,9 +363,9 @@ class AppConfig:
     input_mode: str = "hand"
     """"hand" (pinch to grab) or "mouse" (click and drag).
 
-    Hand mode costs an extra model inference per frame -- see docs/08. Mouse
-    mode is the fallback if your machine cannot afford it, and is easier for
-    debugging because the input is exactly reproducible.
+    Hand mode costs an extra model inference per frame. Mouse mode is the
+    fallback if your machine cannot afford it, and is easier for debugging
+    because the input is exactly reproducible.
     """
 
     window_name: str = "Morphface"

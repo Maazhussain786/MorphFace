@@ -20,6 +20,10 @@ models/
 snapshots/*
 !snapshots/pipeline_check.png
 
+# Study notes, kept local on purpose. These are working material rather than
+# part of the published project, so they stay out of the repository.
+docs/
+
 # Editors
 .vscode/
 .idea/
