@@ -5,6 +5,11 @@
 __pycache__/
 *.py[cod]
 
+# Packaging artefacts, produced by `pip install -e .` and by building a wheel
+*.egg-info/
+build/
+dist/
+
 # Downloaded model weights (~3.6 MB, fetched automatically on first run by
 # morphface/model_store.py -- no need to version it)
 models/

@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "morphface"
+description = "Live Luffy-style stretchy face effect with a grabbable wireframe mask."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Maaz Hussain" }]
+keywords = ["webcam", "mediapipe", "opencv", "face-tracking", "image-warping"]
+
+# 3.12 is what the project is developed and tested against, and what the README
+# tells you to create the virtualenv with. Claiming a wider range would be
+# guessing -- nothing below it has ever been run.
+requires-python = ">=3.12"
+
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Video :: Capture",
+    "Topic :: Scientific/Engineering :: Image Processing",
+]
+
+# Kept in step with requirements.txt, which carries the reasoning for each bound
+# -- in particular why opencv-python rather than -headless, and why NumPy is
+# held below 2.0.
+dependencies = [
+    "mediapipe>=0.10.21,<0.11",
+    "opencv-python>=4.9.0,<5.0",
+    "numpy>=1.26,<2.0",
+]
+
+# Single source of truth: the number lives in morphface/__init__.py and is read
+# from there at build time, so it can never drift from the package.
+dynamic = ["version"]
+
+[project.urls]
+Homepage = "https://github.com/Maazhussain786/Morphface"
+Documentation = "https://github.com/Maazhussain786/Morphface/tree/main/docs"
+Issues = "https://github.com/Maazhussain786/Morphface/issues"
+
+[project.scripts]
+morphface = "morphface.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "morphface.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["morphface*"]
