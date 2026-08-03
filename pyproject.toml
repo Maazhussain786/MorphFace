@@ -29,9 +29,9 @@ classifiers = [
 # -- in particular why opencv-python rather than -headless, and why NumPy is
 # held below 2.0.
 dependencies = [
-    "mediapipe>=0.10.21,<0.11",
-    "opencv-python>=4.9.0,<5.0",
-    "numpy>=1.26,<2.0",
+    "mediapipe>=0.10.21,<1.1",
+    "opencv-python>=4.9.0,<6.0",
+    "numpy>=1.26,<3.0",
 ]
 
 # Single source of truth: the number lives in morphface/__init__.py and is read
