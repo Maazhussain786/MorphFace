@@ -1,0 +1,18 @@
+# Virtual environment
+.venv/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Downloaded model weights (~3.6 MB, fetched automatically on first run by
+# morphface/model_store.py -- no need to version it)
+models/
+
+# Runtime output
+snapshots/
+!snapshots/pipeline_check.png
+
+# Editors
+.vscode/
+.idea/

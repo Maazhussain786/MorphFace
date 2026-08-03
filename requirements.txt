@@ -1,0 +1,29 @@
+# Morphface dependencies.
+#
+# mediapipe    Google's on-device ML framework. We use its Face Landmarker task
+#              for 468-point face tracking. Apache License 2.0.
+#
+#              The version floor matters. MediaPipe REMOVED the old
+#              `mediapipe.solutions.face_mesh` API in the 0.10.3x series -- the
+#              API that virtually every tutorial online still teaches. This
+#              project uses the current Tasks API instead
+#              (`mediapipe.tasks.python.vision.FaceLandmarker`), which also
+#              means the model weights are NOT bundled in the wheel; see
+#              morphface/model_store.py, which downloads them on first run.
+#              Verified against 0.10.35.
+#
+# opencv-python  OpenCV's official Python bindings, with the GUI module. We need
+#              the plain package -- NOT opencv-python-headless, which omits
+#              imshow/setMouseCallback and would break the whole interaction.
+#              Apache License 2.0.
+#
+# numpy        Array maths. Every per-pixel operation in warp.py is a vectorised
+#              NumPy expression rather than a Python loop. BSD 3-Clause.
+#
+#              Pinned below 2.0 because the wider MediaPipe / OpenCV wheel
+#              ecosystem is still settling on the NumPy 2 C ABI; 1.26.4 is the
+#              combination this project is tested against.
+
+mediapipe>=0.10.21,<0.11
+opencv-python>=4.9.0,<5.0
+numpy>=1.26,<2.0
