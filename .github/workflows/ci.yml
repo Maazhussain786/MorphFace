@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  # Lets the suite be run by hand from the Actions tab without pushing anything.
+  workflow_dispatch:
+
+# A second push to the same branch makes the first run irrelevant, so cancel it
+# rather than paying for both.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Headless core checks
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      # requirements.txt pins opencv-python rather than opencv-python-headless
+      # on purpose -- the app needs imshow and setMouseCallback, which the
+      # headless wheel omits. That full build links against libGL and libglib,
+      # which a bare CI image does not carry, so `import cv2` would fail at
+      # collection time without these.
+      - name: Install the system libraries opencv-python links against
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libgl1 libglib2.0-0
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # tests/test_core.py is the pure-maths half of the suite: face_frame, warp,
+      # grab and the spring physics, all exercised without a camera or a window.
+      # It is a plain script that raises AssertionError on failure, so a non-zero
+      # exit is enough to fail the job -- no test runner needed.
+      #
+      # tests/test_pipeline.py is deliberately NOT run here. It opens the real
+      # webcam and measures per-stage timings; there is no camera on a runner, so
+      # it can only ever be a local check.
+      - name: Run headless core checks
+        run: python tests/test_core.py
+
+      # Catches the packaging metadata going stale -- a bad entry point or an
+      # unbuildable pyproject.toml would otherwise only surface for whoever next
+      # tried to install the project.
+      - name: Verify the package installs and the console script is wired up
+        run: |
+          pip install .
+          morphface --help
