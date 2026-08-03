@@ -1,0 +1,33 @@
+version: 2
+
+updates:
+  # The three runtime dependencies are all pinned with upper bounds in
+  # requirements.txt, and those bounds exist for documented reasons -- NumPy is
+  # held below 2.0 while the MediaPipe and OpenCV wheels settle on the NumPy 2
+  # C ABI, and MediaPipe has a floor because the old face_mesh solution API was
+  # removed in the 0.10.3x series. Dependabot will therefore only ever propose
+  # moves inside those ranges, which is exactly what is wanted: patch and minor
+  # updates surface automatically, and crossing a major bound stays a decision
+  # someone makes deliberately after testing against a real camera.
+  - package-ecosystem: pip
+    directory: "/"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "deps"
+    groups:
+      # One PR for the lot rather than three that each need the same manual
+      # webcam check.
+      runtime:
+        patterns: ["*"]
+
+  # Action versions go stale quietly -- a deprecated runner keeps working until
+  # the day it does not.
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: "ci"
