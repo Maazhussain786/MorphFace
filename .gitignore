@@ -9,8 +9,10 @@ __pycache__/
 # morphface/model_store.py -- no need to version it)
 models/
 
-# Runtime output
-snapshots/
+# Runtime output. Note the trailing /* rather than a bare directory name: git
+# does not descend into an excluded directory, so `snapshots/` would make the
+# negation below unreachable and the README screenshot would go unversioned.
+snapshots/*
 !snapshots/pipeline_check.png
 
 # Editors

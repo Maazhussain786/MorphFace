@@ -1,0 +1,19 @@
+# Normalise line endings.
+#
+# Everything textual is stored LF in the repository and checked out native, so
+# a clone on Windows and a clone on Linux produce identical blobs. Without this
+# the first commit from a Windows machine rewrites every line of every file.
+* text=auto
+
+# Explicit for the file types this project actually contains, so the heuristic
+# never has to guess.
+*.py    text diff=python
+*.md    text diff=markdown
+*.txt   text
+*.toml  text
+*.yml   text
+*.yaml  text
+
+# Binary: never touch these, and never try to diff them as text.
+*.png   binary
+*.task  binary
